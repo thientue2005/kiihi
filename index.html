@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Đăng Nhập & CRUD Sản Phẩm</title>
+</head>
+<body>
+    <h2>Form Đăng Nhập</h2>
+    <form id="loginForm">
+        <input type="text" id="username" placeholder="Tên đăng nhập" required><br><br>
+        <input type="password" id="password" placeholder="Mật khẩu" required><br><br>
+        <button type="submit">Đăng nhập</button>
+    </form>
+    <p id="message" style="color: red;"></p>
+
+    <hr>
+    <h2>Danh sách sản phẩm (CRUD)</h2>
+    <ul id="productList"></ul>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            // Kiểm tra dữ liệu phía Client
+            if(password.length < 6) {
+                document.getElementById('message').innerText = "Mật khẩu phải từ 6 ký tự trở lên!";
+                return;
+            }
+
+            const res = await fetch('/api/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password })
+            });
+            const data = await res.json();
+            document.getElementById('message').innerText = data.message;
+        });
+    </script>
+</body>
+</html>
